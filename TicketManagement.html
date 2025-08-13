@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ticket Management - Sphere</title>
+  <link rel="stylesheet" href="AdminDashboard.css" />
+</head>
+<body>
+  <nav class="top-navbar">
+    <div class="logo">Sphere Admin</div>
+  </nav>
+  <div class="main-wrapper">
+    <aside class="sidebar">
+      <ul class="sidebar-menu">
+        <li class="menu-header">Navigation Menu</li>
+        <li><a href="AdminDashboard.html">Dashboard</a></li>
+        <li><a href="AdminJobPortal.html">Post a New Job</a></li>
+        <li><a href="VerifyGig.html">Verify Gig Service</a></li>
+        <li><a href="VerifyMarketplace.html">Verify Marketplace Post</a></li>
+        <li><a href="UserControls.html">User Controls</a></li>
+        <li><a href="Analytics.html">Analytics &amp; Reporting</a></li>
+        <li><a href="ActivityLogs.html">Activity Logs</a></li>
+        
+        <!-- Highlight the current page -->
+        <li><a href="#" class="active">Ticket Management</a></li>
+      </ul>
+    </aside>
+    <div class="dashboard-content">
+      <div class="dashboard-header">
+        <h2>Ticket Management</h2>
+      </div>
+      <!-- Example table for user-submitted tickets -->
+      <div class="ticket-section">
+        <table class="ticket-table">
+          <thead>
+            <tr>
+              <th>Ticket ID</th>
+              <th>User</th>
+              <th>Issue</th>
+              <th>Status</th>
+              <th>Created On</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#1001</td>
+              <td>StudentXYZ</td>
+              <td>Payment not processed</td>
+              <td>Open</td>
+              <td>2025-03-24</td>
+            </tr>
+            <tr>
+              <td>#1002</td>
+              <td>CompanyABC</td>
+              <td>Unable to post job</td>
+              <td>In Progress</td>
+              <td>2025-03-22</td>
+            </tr>
+            <!-- More tickets... -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

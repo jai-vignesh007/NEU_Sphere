@@ -1,0 +1,229 @@
+/* Dark Theme Variables */
+:root {
+    --background-dark: #121212;
+    --surface-dark: #1E1E1E;
+    --card-dark: #242424;
+    --text-primary: #FFFFFF;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --text-tertiary: rgba(255, 255, 255, 0.5);
+    --border-dark: rgba(255, 255, 255, 0.1);
+    
+    /* Neon Accents */
+    --accent-pink: #FF007F;
+    --accent-purple: #9B51E0;
+    --accent-glow: rgba(255, 0, 255, 0.5);
+    
+    /* Gradients */
+    --gradient-glow: linear-gradient(90deg, #FF007F, #9B51E0);
+  }
+  
+  /* Base Styles */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--background-dark);
+    color: var(--text-primary);
+  }
+  
+  /* Navbar Styles */
+  .navbar {
+    background-color: var(--surface-dark) !important;
+    border-bottom: 1px solid var(--border-dark);
+  }
+  
+  .navbar-brand {
+    color: var(--text-primary) !important;
+    font-weight: 700;
+  }
+  
+  .navbar-light .navbar-nav .nav-link {
+    color: var(--text-secondary);
+  }
+  
+  /* Search Bar */
+  .form-control {
+    background-color: var(--card-dark);
+    border: 1px solid var(--border-dark);
+    color: var(--text-primary);
+  }
+  
+  .form-control:focus {
+    background-color: var(--card-dark);
+    border-color: var(--accent-purple);
+    color: var(--text-primary);
+    box-shadow: 0 0 10px var(--accent-glow);
+  }
+  
+  /* Cyberpunk Button Effect */
+  .btn-cyberpunk {
+    background: var(--gradient-glow);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    padding: 12px 24px;
+    position: relative;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  }
+  
+  .btn-cyberpunk::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: var(--gradient-glow);
+    border-radius: 50px;
+    z-index: -1;
+    filter: blur(15px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .btn-cyberpunk:hover::before {
+    opacity: 1;
+  }
+  
+  /* Sidebar */
+  .sidebar {
+    background-color: var(--surface-dark);
+    border-right: 1px solid var(--border-dark);
+  }
+  
+  .sidebar .nav-link {
+    color: var(--text-secondary);
+  }
+  
+  .sidebar .nav-link:hover {
+    background-color: rgba(255, 0, 255, 0.1);
+    color: var(--accent-pink);
+  }
+  
+  /* Cards */
+  .card {
+    background-color: var(--card-dark);
+    border: 1px solid var(--border-dark);
+  }
+  
+  .card-header {
+    background-color: var(--surface-dark);
+    border-bottom: 1px solid var(--border-dark);
+  }
+  
+  /* Story Items */
+  .story-btn {
+    background: var(--surface-dark) !important;
+    border: 2px solid transparent !important;
+    background-image: var(--gradient-glow) !important;
+    background-origin: border-box !important;
+    background-clip: padding-box, border-box !important;
+  }
+  
+  /* Message Sidebar */
+  .message-sidebar .card {
+    background-color: var(--surface-dark);
+  }
+  
+  .nav-tabs {
+    border-bottom: 1px solid var(--border-dark);
+  }
+  
+  .nav-tabs .nav-link {
+    color: var(--text-secondary);
+  }
+  
+  .nav-tabs .nav-link.active {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--accent-pink);
+    border-bottom: 2px solid var(--accent-pink);
+  }
+  
+  .list-group-item {
+    background-color: var(--card-dark);
+    border-color: var(--border-dark);
+    color: var(--text-primary);
+  }
+  
+  .list-group-item:hover {
+    background-color: var(--surface-dark);
+  }
+  
+  /* Events Notification */
+  .alert {
+    background-color: var(--card-dark);
+    border: 1px solid var(--border-dark);
+    color: var(--text-primary);
+  }
+  
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--background-dark);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent-purple);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-pink);
+  }
+  
+  /* Utility Classes */
+  .text-muted {
+    color: var(--text-tertiary) !important;
+  }
+  
+  .border {
+    border-color: var(--border-dark) !important;
+  }
+  
+  /* Media Queries */
+  @media (max-width: 992px) {
+    .sidebar, .message-sidebar {
+      background-color: var(--surface-dark);
+    }
+  }
+  
+  /* Glassmorphism Effects */
+  .glass-effect {
+    background: rgba(30, 30, 30, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  /* Important Buttons with Neon Effect */
+  .btn-primary {
+    background: var(--gradient-glow);
+    border: none;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+  }
+  
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: var(--gradient-glow);
+    opacity: 0;
+    transform: rotate(30deg);
+    transition: opacity 0.3s ease;
+    z-index: -1;
+  }
+  
+  .btn-primary:hover::after {
+    opacity: 0.3;
+  }

@@ -1,0 +1,321 @@
+/* ==========================
+   Global Styles
+   ========================== */
+   :root {
+    --primary-color: #4169E1;
+    --secondary-color: #6C757D;
+    --background-color: #F8F9FA;
+    --card-background: #FFFFFF;
+    --border-color: #E9ECEF;
+    --text-primary: #212529;
+    --text-secondary: #6C757D;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Lato', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-primary);
+}
+
+/* ==========================
+   Navbar Styles
+   ========================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-background);
+    color: var(--text-primary);
+    padding: 15px 40px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* ==========================
+   Main Layout
+   ========================== */
+.container {
+    display: flex;
+    margin: 30px 50px;
+    gap: 20px;
+}
+
+/* ==========================
+   Sidebar Filters
+   ========================== */
+.filters {
+    width: 280px;
+    background: var(--card-background);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.filters h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.filters label {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+.filters input[type="checkbox"] {
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.filters input[type="range"] {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.salary-range {
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.apply-filter, .reset-filter {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 5px;
+}
+
+.apply-filter {
+    background: var(--primary-color);
+    color: white;
+}
+
+.reset-filter {
+    background: var(--secondary-color);
+    color: white;
+}
+
+/* ==========================
+   Job Listings
+   ========================== */
+.jobs {
+    flex-grow: 1;
+}
+
+.jobs h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+/* ==========================
+   Job Cards
+   ========================== */
+.job-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+}
+
+.job-card {
+    background: var(--card-background);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: 0.3s ease;
+}
+
+.job-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* New: Circular company logo area */
+.job-card .job-logo {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 15px;
+    /* Center logo horizontally if desired */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.job-card .job-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+}
+
+/* Title, company, etc. */
+.job-card h4 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.job-card .company {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.job-card .salary {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.job-card .tags {
+    margin-top: 10px;
+}
+
+.job-card .tags span {
+    background: var(--border-color);
+    padding: 5px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-right: 5px;
+}
+
+.job-card button {
+    margin-top: 12px;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    background: var(--primary-color);
+    color: white;
+    font-size: 14px;
+    border-radius: 5px;
+}
+
+/* ==========================
+   Responsive Design
+   ========================== */
+@media (max-width: 1024px) {
+    .container {
+        flex-direction: column;
+        margin: 20px;
+    }
+
+    .filters {
+        width: 100%;
+    }
+
+    .job-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .container {
+        margin: 15px;
+    }
+}
+
+/* ==========================
+   Dark Mode
+   ========================== */
+body.dark-mode {
+    --primary-color: #90caf9;
+    --secondary-color: #ffb74d;
+    --background-color: #121212;
+    --card-background: #1e1e1e;
+    --border-color: #333333;
+    --text-primary: #e0e0e0;
+    --text-secondary: #bdbdbd;
+}
+
+body.dark-mode .navbar {
+    background-color: var(--card-background);
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .filters,
+body.dark-mode .job-card {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+body.dark-mode .job-card:hover {
+    box-shadow: 0px 4px 8px rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .filters label {
+    color: var(--text-primary);
+}
+
+body.dark-mode .apply-filter {
+    background: var(--primary-color);
+}
+
+body.dark-mode .reset-filter {
+    background: var(--secondary-color);
+}
+
+body.dark-mode .job-card button {
+    background: var(--primary-color);
+}
+
+body.dark-mode .salary-range {
+    color: var(--text-primary);
+}

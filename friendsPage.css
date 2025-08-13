@@ -1,0 +1,78 @@
+/* Basic styling for the friends page */
+body {
+  font-family: 'Lato', sans-serif;
+  background-color: #f9f9f9;
+  margin: 0;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#friendsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* Card styling */
+.friend-card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  width: 280px;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.friend-card:hover {
+  transform: translateY(-5px);
+}
+
+.friend-card img.profile-pic {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;  /* circular image */
+  margin-bottom: 10px;
+}
+
+.friend-card h5 {
+  margin: 10px 0 5px;
+}
+
+.friend-card p {
+  margin: 5px 0;
+}
+
+/* Follow button default style */
+.friend-card button.follow-btn {
+  background-color: #007bff;
+  border: none;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.friend-card button.follow-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Follow button when already following */
+.friend-card button.follow-btn.following {
+  background-color: #ffffff;
+  color: #333;
+  border: 1px solid #ccc;
+  cursor: default;
+}
+
+.friend-card button.follow-btn.following:hover {
+  background-color: #ffffff;
+}

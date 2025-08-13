@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gigs & Services</title>
+  <link rel="stylesheet" href="./GigsServices.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Sphere | Gigs & Services</div>
+    <button id="postGigButton" class="post-gig-btn">+ Post a Gig</button>
+  </nav>
+
+  <!-- Hidden Gig Form (Appears at the top when button is clicked) -->
+  <div id="gigFormContainer" class="gig-form-container" style="display: none;">
+    <form id="gig-form" enctype="multipart/form-data">
+      <label for="title">Gig/Service Title</label>
+      <input type="text" id="title" name="title" placeholder="Enter gig/service title" required />
+
+      <label for="provider">Provider Name</label>
+      <input type="text" id="provider" name="provider" placeholder="Enter provider name" required />
+
+      <label for="gigCategory">Choose a Category</label>
+      <input type="text" id="gigCategory" name="gigCategory" placeholder="e.g. Web Development, Tutoring" required />
+
+      <label for="description">Service Description</label>
+      <textarea id="description" name="description" placeholder="Describe the gig/service in detail" rows="5" required></textarea>
+
+      <label for="gigImage">Upload an Image (Optional, Max 2MB)</label>
+      <input type="file" id="gigImage" name="gigImage" accept="image/*" />
+      <div id="imagePreviewContainer">
+        <img id="imagePreview" src="#" alt="Gig Image Preview" style="display: none;" />
+      </div>
+
+      <label for="postedBy">Contact:(Your Email)</label>
+      <input type="text" id="postedBy" name="postedBy" placeholder="Enter your name" required />
+
+      <button type="submit" class="submit-btn">Post Gig</button>
+    </form>
+  </div>
+
+  <div class="container">
+    <h1 class="gig-section-title">Available Gigs & Services</h1> 
+  </div>
+
+  <div id="gig-list" class="gig-list"></div>
+
+  <script src="./GigsServices.js"></script>
+  <script>
+    // Load chatbot.html dynamically
+    fetch("chatbot.html")
+      .then(response => response.text())
+      .then(html => {
+        document.getElementById("chatbot-placeholder").innerHTML = html;
+  
+        // Load chatbot CSS
+        let link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "chatbot.css";
+        document.head.appendChild(link);
+  
+        // Load chatbot JavaScript
+        let script = document.createElement("script");
+        script.src = "chatbot.js";
+        script.defer = true;
+        document.body.appendChild(script);
+      })
+      .catch(error => console.error("Error loading chatbot:", error));
+  </script>
+  <div id="chatbot-placeholder"></div>
+</body>
+</html>

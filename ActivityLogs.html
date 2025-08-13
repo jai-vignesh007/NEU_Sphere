@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Activity Logs - Sphere</title>
+  <link rel="stylesheet" href="AdminDashboard.css" />
+</head>
+<body>
+  <nav class="top-navbar">
+    <div class="logo">Sphere Admin</div>
+  </nav>
+  <div class="main-wrapper">
+    <aside class="sidebar">
+      <ul class="sidebar-menu">
+        <li class="menu-header">Navigation Menu</li>
+        <li><a href="AdminDashboard.html">Dashboard</a></li>
+        <li><a href="AdminJobPortal.html">Post a New Job</a></li>
+        <li><a href="VerifyGig.html">Verify Gig Service</a></li>
+        <li><a href="VerifyMarketplace.html">Verify Marketplace Post</a></li>
+        <li><a href="UserControls.html">User Controls</a></li>
+        <li><a href="Analytics.html">Analytics &amp; Reporting</a></li>
+        
+        <!-- Highlight the current page -->
+        <li><a href="#" class="active">Activity Logs</a></li>
+        <li><a href="TicketManagement.html">Ticket Management</a></li>
+      </ul>
+    </aside>
+    <div class="dashboard-content">
+      <div class="dashboard-header">
+        <h2>Activity Logs</h2>
+      </div>
+      <!-- Example table for admin/user actions -->
+      <div class="logs-section">
+        <table class="logs-table">
+          <thead>
+            <tr>
+              <th>Date/Time</th>
+              <th>User</th>
+              <th>Action</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2025-03-24 10:15</td>
+              <td>AdminUser</td>
+              <td>Verified Gig</td>
+              <td>Gig ID #3421 verified successfully</td>
+            </tr>
+            <tr>
+              <td>2025-03-24 09:50</td>
+              <td>AdminUser</td>
+              <td>Approved Marketplace</td>
+              <td>Marketplace item #998 posted by Student123</td>
+            </tr>
+            <!-- More logs... -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>International Social Club</title>
+  <!-- Link to external CSS -->
+  <link rel="stylesheet" href="ClubAndHub.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link 
+    href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600&display=swap" 
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <!-- <header class="site-header">
+  <div class="logo">
+    <h1>Sphere | Clubs and Hubs</h1>
+  </div>
+   Wrap the buttons in a container -->
+  <!-- <div class="button-group">
+    <button id="createNewClubButton" class="member-login">Create New Club</button>
+    <button id="updateClubButton" class="member-login">Update Club</button>
+  </div>
+</header> --> 
+
+<!-- Replace your existing header with this -->
+<nav class="navbar">
+  <div class="logo">Sphere | Clubs & Hubs</div>
+  <div class="button-group">
+    <!-- Reuse the same button class as Events -->
+    <button id="createNewClubButton" class="post-gig-btn">Create New Club</button>
+    <button id="updateClubButton" class="post-gig-btn">Update Club</button>
+  </div>
+</nav>
+
+
+
+  <!-- Add the new club overlay (hidden by default) -->
+  <div id="newClubOverlay" class="overlay hidden">
+    <div class="overlay-content">
+      <button id="closeNewClubOverlay" class="close-overlay">&times;</button>
+      <h2>Create New Club</h2>
+      <form id="newClubForm">
+        <label for="clubName">Club Name</label>
+        <input type="text" id="clubName" name="clubName" placeholder="Club Name" required>
+        
+        <label for="clubDescription">Description</label>
+        <textarea id="clubDescription" name="clubDescription" placeholder="Club Description" required></textarea>
+        
+        <label for="clubImage">Image URL</label>
+        <input type="text" id="clubImage" name="clubImage" placeholder="Image URL">
+        
+        <label for="clubCategory">Category</label>
+        <input type="text" id="clubCategory" name="clubCategory" placeholder="Category" required>
+        
+        <label for="clubEmail">Contact Email</label>
+        <input type="email" id="clubEmail" name="clubEmail" placeholder="Contact Email" required>
+        
+        <button type="submit">Create Club</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Update Club Overlay -->
+  <div id="updateClubOverlay" class="overlay hidden">
+    <div class="overlay-content">
+      <button id="closeUpdateClubOverlay" class="close-overlay">&times;</button>
+      <h2>Update Your Club</h2>
+      <!-- When updating, we allow the user to modify the image URL and description only -->
+      <form id="updateClubForm">
+        <label for="updateClubImage">Image URL</label>
+        <input type="text" id="updateClubImage" name="updateClubImage" placeholder="New Image URL">
+        <label for="updateClubDescription">Description</label>
+        <textarea id="updateClubDescription" name="updateClubDescription" placeholder="New Description"></textarea>
+        <div class="buttons">
+          <!-- The update button -->
+          <button type="button" id="updateClubSubmit">Update Club</button>
+          <!-- The delete button -->
+          <button type="button" id="deleteClubBtn" class="danger">Delete Club</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+
+  <!-- Filter Section -->
+  <section class="filter-section">
+    <label for="category-filter">Filter by Category:</label>
+    <select id="category-filter">
+      <option value="all">All Categories</option>
+    </select>
+  </section>
+
+  <!-- Club Listings -->
+  <section class="involved">
+    <h2>Explore Our Clubs & Hubs</h2>
+    <div class="club-grid" id="club-list">
+      <!-- Clubs will be dynamically inserted here -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>&copy; 2024 Sphere | Clubs and Hubs</p>
+  </footer>
+
+  <script src="club.js"></script>
+  <script src="./JobsPortal.js"></script>
+  <div id="chatbot-placeholder"></div>
+  <script>
+    // Load chatbot.html dynamically
+    fetch("chatbot.html")
+      .then(response => response.text())
+      .then(html => {
+        document.getElementById("chatbot-placeholder").innerHTML = html;
+
+        // Load chatbot CSS
+        let link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "chatbot.css";
+        document.head.appendChild(link);
+
+        // Load chatbot JavaScript
+        let script = document.createElement("script");
+        script.src = "chatbot.js";
+        script.defer = true;
+        document.body.appendChild(script);
+      })
+      .catch(error => console.error("Error loading chatbot:", error));
+  </script>
+
+</body>
+</html>

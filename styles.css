@@ -1,0 +1,1759 @@
+/* Base Styles */
+:root {
+    --primary-color: #4169E1;
+    --secondary-color: #6C757D;
+    --background-color: #F8F9FA;
+    --card-background: #FFFFFF;
+    --border-color: #E9ECEF;
+    --text-primary: #212529;
+    --text-secondary: #6C757D;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-primary);
+  }
+  
+  /* Navbar Styles */
+  .navbar {
+    padding: 0.5rem 1rem;
+    background-color: var(--card-background) !important;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .navbar-nav {
+    display: flex;
+    align-items: center; /* Ensures all items are vertically aligned */
+    gap: 10px; /* Adds spacing between items */
+  }
+
+  .navbar-brand {
+  font-weight: 700;
+  color: var(--primary-color) !important;
+  font-size: 1.5rem;
+}
+  
+  /* Search Bar */
+  .form-control.search-input {
+    border-radius: 20px;
+    background-color: var(--background-color);
+    border: none;
+    padding-left: 2.5rem;
+  }
+  
+  /* Left Sidebar */
+  .sidebar {
+    height: calc(100vh - 56px);
+    position: sticky;
+    top: 56px;
+    background-color: var(--card-background);
+    border-right: 1px solid var(--border-color);
+    padding: 1.5rem 1rem;
+    overflow-y: auto;
+  }
+  
+  .profile-card {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .profile-card h6 {
+    font-weight: 600;
+    margin: 0;
+  }
+  
+  .profile-card .text-muted {
+    font-size: 0.875rem;
+  }
+  
+  .sidebar .nav-link {
+    color: var(--text-primary);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+  }
+  
+  .sidebar .nav-link:hover {
+    background-color: rgba(65, 105, 225, 0.1);
+    color: var(--primary-color);
+  }
+  
+  .sidebar .nav-link i {
+    width: 20px;
+  }
+  
+  /* Stories Section */
+  /* Ensure the story section has proper spacing from the top */
+.stories {
+  margin-top: 15px !important; /* Adjust margin to move it down */
+  padding: 0 !important;
+}
+
+
+  
+  .story-item {
+    min-width: 80px;
+    margin-right: 1rem;
+  }
+  
+  .story-btn {
+    width: 64px;
+    height: 64px;
+    padding: 2px;
+    border-radius: 50%;
+    border: 3px solid var(--primary-color) !important; /* Ensures a single ring */
+    background: white !important;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* Prevents extra ring effect */
+  }
+  
+  .story-btn img {
+    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none !important; /* Removes extra blue rings */
+  }
+  
+  /* Post Box & Feed */
+  .card {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin-bottom: 1.5rem;
+  }
+  
+  .card-header {
+    background-color: var(--card-background);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem;
+  }
+  
+  .card-body {
+    padding: 1rem;
+  }
+  
+  textarea.form-control {
+    border: none;
+    resize: none;
+    font-size: 1rem;
+    padding: 1rem;
+    background-color: var(--background-color);
+    border-radius: 8px;
+  }
+  
+  textarea.form-control:focus {
+    box-shadow: none;
+    background-color: var(--background-color);
+  }
+  
+  /* Message Sidebar */
+  .message-sidebar {
+    height: calc(100vh - 56px);
+    position: sticky;
+    top: 56px;
+    padding: 1.5rem 1rem;
+  }
+  
+  .message-sidebar .card {
+    height: 100%;
+    border-radius: 12px;
+  }
+  
+  .message-sidebar .card-header {
+    padding: 1rem;
+  }
+  
+  .nav-tabs {
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .nav-tabs .nav-link {
+    border: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    padding: 0.75rem 1rem;
+  }
+  
+  .nav-tabs .nav-link.active {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+  }
+  
+  .list-group-item {
+    border: none;
+    padding: 0.75rem 1rem;
+    transition: background-color 0.3s ease;
+  }
+  
+  .list-group-item:hover {
+    background-color: rgba(65, 105, 225, 0.05);
+  }
+  
+  /* Events Notification */
+  .events-notification {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 300px;
+    z-index: 1050;
+  }
+  
+  .alert {
+    border-radius: 12px;
+    border: none;
+    background-color: var(--card-background);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 0.75rem;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 992px) {
+    .sidebar, .message-sidebar {
+      display: none;
+    }
+    
+    main {
+      width: 100%;
+      padding: 1rem;
+    }
+    
+    .stories {
+  background: transparent !important;  /* Ensures no background panel */
+  box-shadow: none !important; /* Removes shadow effect */
+  padding: 0; /* Removes extra padding */
+}
+    
+    .events-notification {
+      width: calc(100% - 2rem);
+      right: 1rem;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .btn-group {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    
+    .card-footer {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .btn-group .btn {
+      flex: 1;
+      min-width: calc(50% - 0.25rem);
+    }
+  }
+  
+  /* Utility Classes */
+  .shadow-sm {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05) !important;
+  }
+  
+  .rounded-circle {
+    border: 2px solid var(--border-color);
+  }
+  
+  .badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 20px;
+  }
+  
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--background-color);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--secondary-color);
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+  }
+
+  .profile-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+  }
+  
+  .cover-photo {
+    width: 100%;
+    height: 150px;
+    overflow: hidden;
+  }
+  
+  .cover-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px; /* Adjust this value as needed for your desired roundness */
+  }
+  
+  
+  .profile-photo-wrapper {
+    position: relative;
+    margin-top: -40px;
+    margin-bottom: -20px;
+  }
+  
+  .profile-photo {
+    border: 4px solid var(--card-background, #ffffff);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  .profile-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 100%; /* Ensures it does not exceed the width */
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: space-evenly;
+    width: 100%;
+    max-width: 80%; /* Adjust the percentage based on visual preference */
+    margin-top: 10px;
+}
+
+.profile-stats span {
+    text-align: center;
+    flex: 1;
+}
+
+
+
+  .verified-logo {
+    width: 18px;           /* Adjust width as needed */
+    height: auto;          /* Maintains aspect ratio */
+    vertical-align: middle;
+    margin-left: 0.3rem;   /* Space between the name and the logo */
+  }
+
+
+
+  
+ /* Enhanced Dark Mode Styles */
+/* Enhanced Dark Mode Styles */
+
+/* Modified by jai */
+
+
+
+
+body.dark-mode {
+  --primary-color: #90caf9; /* Light Blue for primary accents */
+  --secondary-color: #ffb74d; /* Amber for secondary accents */
+  --background-color: #121212; /* Deep dark background */
+  --card-background: #1e1e1e; /* Slightly lighter card background */
+  --border-color: #333333; /* Softer border color */
+  --text-primary: #e0e0e0; /* High visibility text */
+  --text-secondary: #bdbdbd; /* Muted text for secondary information */
+}
+
+body.dark-mode {
+  background-color: var(--background-color);
+  color: var(--text-primary);
+}
+
+/* Dark Mode override for navbar */
+body.dark-mode .navbar {
+  background-color: var(--card-background) !important;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .form-control.search-input {
+  background-color: var(--card-background);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+body.dark-mode textarea.form-control:focus {
+  color: #ffffff; /* Ensures text remains white when focused */
+  outline: none;
+}
+
+body.dark-mode textarea::placeholder {
+  color: #888888; /* Replace with your desired color */
+  opacity: 1; /* Ensure full opacity (optional) */
+  font-style: italic; /* Optional: Customize the font style */
+}
+
+body.dark-mode .sidebar,
+body.dark-mode .message-sidebar {
+  background-color: var(--card-background);
+  border-right: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+body.dark-mode .profile-card {
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3); /* Adds some elevation */
+}
+
+body.dark-mode .nav-link {
+  color: var(--text-primary);
+}
+
+body.dark-mode .nav-link:hover {
+  background-color: rgba(144, 202, 249, 0.2); /* Subtle hover effect */
+  color: var(--primary-color);
+}
+
+body.dark-mode .story-btn {
+  border-color: var(--primary-color);
+}
+
+body.dark-mode .story-btn img {
+  border: 2px solid var(--primary-color);
+}
+
+body.dark-mode .card {
+  background-color: var(--card-background);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .btn-light {
+  background-color: var(--card-background);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+body.dark-mode .btn-light:hover {
+  background-color: var(--primary-color);
+  color: var(--background-color);
+}
+
+body.dark-mode .btn-primary {
+  background-color: var(--primary-color);
+  color: var(--background-color);
+  border: none;
+}
+
+body.dark-mode .btn-primary:hover {
+  background-color: #64b5f6; /* Slightly lighter blue */
+}
+
+body.dark-mode .alert {
+  background-color: #2c2c2c; /* Darker alert box background */
+  color: var(--text-primary);
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Improved scrollbar for dark mode */
+body.dark-mode ::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+}
+
+/* Better styled dark mode toggle button */
+#darkModeToggle {
+  background-color: var(--primary-color);
+  color: var(--background-color);
+  border: none;
+}
+
+#darkModeToggle:hover {
+  background-color: #64b5f6; /* Slightly lighter for hover */
+  color: var(--background-color);
+}
+body.dark-mode .message-sidebar {
+  background-color: #000000; /* Black background */
+  color: #ffffff; /* White text */
+}
+
+body.dark-mode .message-sidebar .card {
+  background-color: #000000; /* Black background for the card */
+  color: #ffffff; /* White text for the card */
+  border: 1px solid #333333; /* Slight border for definition */
+}
+
+body.dark-mode .message-sidebar .card-header {
+  background-color: #1e1e1e; /* Slightly lighter black for contrast */
+  color: #ffffff; /* White text */
+  border-bottom: 1px solid #333333;
+}
+
+body.dark-mode .message-sidebar .nav-tabs .nav-link {
+  background-color: transparent; /* Transparent background */
+  color: #bdbdbd; /* Muted white for non-active tabs */
+  border: none;
+}
+
+body.dark-mode .message-sidebar .nav-tabs .nav-link.active {
+  background-color: #1e1e1e; /* Slightly lighter black */
+  color: #ffffff; /* White for active tab */
+  border-bottom: 2px solid var(--primary-color); /* Accent border */
+}
+
+body.dark-mode .message-sidebar .list-group-item {
+  background-color: #000000; /* Black background */
+  color: #ffffff; /* White text */
+}
+
+body.dark-mode .text-muted {
+  color: #ffffff !important; /* Override muted text color to white in dark mode */
+}
+
+body.dark-mode .message-sidebar .list-group-item:hover {
+  background-color: #1e1e1e; /* Slightly lighter black on hover */
+}
+
+#checkbox {
+  display: inline-block;
+  vertical-align: middle;
+  position: relative;
+  appearance: none;
+  outline: none;
+  width: 50px; /* Reduced width */
+  height: 25px; /* Reduced height */
+  border-radius: 15px; /* Adjusted for smaller size */
+  background: #c3c3c3;
+  box-shadow: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: 0.3s ease-in-out;
+  
+}
+
+#checkbox:checked {
+  background: #90caf9;
+}
+
+#checkbox::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  border-radius: inherit;
+  width: 21px; /* Adjusted for smaller size */
+  height: 21px; /* Adjusted for smaller size */
+  background: #ffff00;
+  transition: inherit;
+}
+
+#checkbox::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: calc(100% + 21px); /* Adjusted for smaller size */
+  border-radius: inherit;
+  width: 21px; /* Adjusted for smaller size */
+  height: 21px; /* Adjusted for smaller size */
+  background: #c3c3c3;
+  transition: inherit;
+}
+
+#checkbox:checked::before {
+  left: calc(100% - 23px); /* Adjusted for smaller size */
+  background: #ffffff;
+}
+
+#checkbox:checked::after {
+  right: 8px; /* Adjusted for smaller size */
+  background: #90caf9;
+}
+
+/* Deepak Responsive Screens Changes */
+/* Basic navbar spacing */
+.navbar {
+  padding: 0.5rem 1rem;
+  background-color: var(--card-background) !important;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: var(--primary-color) !important;
+  font-size: 1.5rem;
+}
+
+/* Search input with left icon spacing */
+.form-control.search-input {
+  border-radius: 20px;
+  border: none;
+  background-color: var(--background-color);
+}
+
+/* On smaller devices, shrink padding and text size */
+@media (max-width: 576px) {
+  .navbar {
+    padding: 0.5rem 0.5rem;
+  }
+  .navbar-brand {
+    font-size: 1.25rem;
+  }
+  
+  /* Reduce search input width so it fits next to brand */
+  .search-input {
+    width: 120px; /* adjust as needed */
+  }
+}
+
+/* Dark Mode override for navbar (if you’re using dark-mode toggles) */
+body.dark-mode .navbar {
+  background-color: var(--card-background) !important;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+
+@media (max-width: 576px) {
+  .events-notification {
+    display: none; /* or move it somewhere else */
+  }
+}
+
+/* 1) Floating Message Icon */
+.message-icon {
+  position: fixed;
+  bottom: 1rem;       /* Adjust vertical position */
+  right: 1rem;        /* Adjust horizontal position */
+  width: 50px;        /* Circle size */
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--primary-color, #4169E1); /* or any color */
+  color: #fff;        /* Icon color */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  z-index: 1100;      /* Ensure it appears on top */
+}
+
+/* 2) Hide the floating icon on medium+ screens if desired */
+@media (min-width: 768px) {
+  .message-icon {
+    display: none; /* or you can use .d-md-none directly in HTML */
+  }
+}
+
+/* 3) Slide-in Mobile Message Panel */
+.mobile-message-panel {
+  position: fixed;
+  top: 0;
+  right: -100%; /* Hidden off-canvas by default */
+  width: 80%;
+  max-width: 300px;   /* Limit the width on large phones/tablets */
+  height: 100%;
+  background-color: var(--card-background, #ffffff);
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.2);
+  transition: right 0.3s ease-in-out;
+  z-index: 1101;      /* On top of the icon */
+  overflow-y: auto;   /* Scroll if content is tall */
+  padding: 1rem;
+}
+.mobile-message-panel.active {
+  right: 0;           /* Slide into view */
+}
+.close-btn {
+  display: block;
+  text-align: right;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* Navbar Adjustments */
+.navbar {
+  padding: 0.5rem 1rem;
+  background-color: var(--card-background) !important;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px; /* Standard navbar height */
+}
+
+/* Search Bar Alignment */
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  padding-left: 2.5rem;
+  border-radius: 20px;
+  background-color: var(--background-color);
+  border: none;
+  height: 38px;
+  width: 200px; /* Adjust as per requirement */
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-secondary);
+}
+
+/* Ensure Navbar Icons Are Properly Spaced */
+.navbar-nav .nav-item {
+  margin-right: 15px;
+}
+
+.navbar-nav .nav-link {
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+}
+
+/* Profile Icon Proper Alignment */
+.profile-icon img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Dark Mode Support */
+body.dark-mode .navbar {
+  background-color: var(--card-background) !important;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .search-input {
+    width: 150px;
+    font-size: 14px;
+  }
+
+  .navbar-nav .nav-link i {
+    font-size: 1rem;
+  }
+
+  .profile-icon img {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+.message-sidebar {
+  position: fixed;
+  /* Increase 'top' so it appears below the navbar icons */
+  top: 70px;             /* or ~56px + a little extra */
+  right: 1rem;          /* small gap on the right */
+  width: 340px;         /* or whatever width you prefer */
+  height: calc(100vh - 80px); /* leaves room at the top/bottom */
+  background-color: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.15);
+  transform: translateX(150%); /* hidden off-screen by default */
+  transition: transform 0.3s ease-in-out;
+  z-index: 9999;        /* keep above main content (but below the navbar if desired) */
+}
+
+.message-sidebar.show {
+  transform: translateX(0);
+}
+
+.dark-mode #themeIcon img {
+  filter: drop-shadow(0px 0px 3px rgba(255, 255, 255, 0.8)); /* Optional: Makes it stand out */
+}
+
+/* 🔹 Story Container */
+.stories {
+  background: transparent !important;  /* Ensures no background panel */
+  box-shadow: none !important; /* Removes shadow effect */
+  padding: 0; /* Removes extra padding */
+}
+
+/* 🔹 Story Avatar */
+.story-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #007bff;
+  transition: transform 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.story-avatar:hover {
+  transform: scale(1.1);
+}
+
+/* 🔹 Glassmorphism Story Overlay */
+.story-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+/* 🔹 Show Overlay When Active */
+.story-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 🔹 Story Card */
+.story-content {
+  position: relative;
+  width: 350px;
+  height: 600px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* 🔹 Close Button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  color: white;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* 🔹 Image & Video */
+.story-content img,
+.story-content video {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+/* 🔹 Keyframe Animation */
+@keyframes fadeIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 🔹 Story Content (Fixed Rectangular Card) */
+.story-content {
+  position: relative;
+  width: 350px; /* Fixed width */
+  height: 600px; /* Fixed height */
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* 🔹 Image & Video inside Story (Fit inside the Fixed Card) */
+.story-content img,
+.story-content video {
+  max-width: 100%;  /* Ensures it doesn't exceed the card width */
+  max-height: 100%; /* Ensures it doesn't exceed the card height */
+  object-fit: contain; /* Keeps full image/video visible without cropping */
+  border-radius: 15px;
+}
+
+/* 🔔 Notification Icon in Navbar */
+.navbar .nav-link i {
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* 🔹 Notification Dropdown Styling */
+.notification-dropdown {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  width: 320px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+  transform: translateY(-10px);
+  z-index: 1000;
+}
+
+.notification-dropdown.active {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* 🔹 Notification List */
+.notification-list {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.notification-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.notification-item:last-child {
+  border-bottom: none;
+}
+
+/* 🔹 Notification Profile Image (Ensures Circular Shape) */
+.notification-item img {
+  width: 40px; /* Fixed width */
+  height: 40px; /* Fixed height */
+  border-radius: 50%; /* Ensures circular shape */
+  object-fit: cover; /* Prevents image stretching */
+  aspect-ratio: 1 / 1; /* Forces a perfect square */
+  margin-right: 10px;
+}
+
+
+.notification-text {
+  font-size: 14px;
+  color: #333;
+}
+
+.notification-time {
+  font-size: 12px;
+  color: #888;
+}
+
+/* 🔹 Dropdown Footer */
+.dropdown-footer {
+  text-align: center;
+  padding: 10px;
+  background: #f9f9f9;
+}
+
+.dropdown-footer a {
+  text-decoration: none;
+  color: #007bff;
+  font-size: 14px;
+}
+
+/* 🔹 Badge for Unread Notifications */
+#notificationBadge {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  font-size: 10px;
+}
+
+/* 🔹 Profile Dropdown Container */
+.profile-dropdown {
+  position: absolute;
+  top: 50px;
+  right: 10px;
+  width: 220px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+  z-index: 1000;
+}
+
+/* 🔹 Active Dropdown (Visible) */
+.profile-dropdown.active {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* 🔹 Dropdown Items */
+.profile-dropdown .dropdown-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  font-size: 14px;
+  color: #333;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.profile-dropdown .dropdown-item i {
+  margin-right: 10px;
+  color: #555;
+}
+
+/* 🔹 Hover Effect */
+.profile-dropdown .dropdown-item:hover {
+  background: #f5f5f5;
+}
+
+/* 🔹 Dropdown Divider */
+.dropdown-divider {
+  height: 1px;
+  background: #ddd;
+  margin: 8px 0;
+}
+
+/* 🔹 Logout Button */
+.profile-dropdown .logout {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+.profile-dropdown .logout:hover {
+  background: #fbe3e3;
+}
+
+
+/* ============================
+   1) HEADER ICONS & REDUCED GAPS
+   ============================ */
+   @media (max-width: 576px) {
+    /* Navbar container: brand + icons side by side */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start; /* brand + icons on the same row */
+      padding: 0.5rem 0.5rem;
+      min-height: 56px;
+    }
+  
+    /* “Sphere” brand: keep it on the far left */
+    .navbar-brand {
+      font-size: 1.25rem;
+      margin-right: 0.5rem; /* minimal spacing to the icons */
+    }
+  
+    /* Icons group: place them directly after brand */
+    .navbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem; /* reduce spacing between icons */
+      margin-left: auto; /* push them to the right if needed */
+    }
+  
+    /* Icon sizes & spacing */
+    .navbar-nav .nav-link {
+      padding: 0.25rem;
+      font-size: 1.2rem; /* adjust as needed */
+    }
+  
+    /* Hide or minimize the search bar on phones (optional) */
+    .search-container {
+      display: none; /* or transform into an icon if you want */
+    }
+  }
+  
+  /* ============================
+     2) FIX STORY SECTION SCROLL/LINE
+     ============================ */
+  .stories {
+    margin-top: 15px !important;
+    padding: 0 !important;
+    /* Force horizontal scrolling without an extra line in the middle */
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none; /* for Firefox */
+  }
+  .stories::-webkit-scrollbar {
+    display: none; /* for Chrome/Safari/Opera */
+  }
+  
+  /* ============================
+     3) POST ACTION BUTTONS IN ONE LINE
+     ============================ */
+  /* Example: if you have a container for those buttons: */
+  .post-actions {
+    display: flex;
+    flex-wrap: nowrap;   /* keep them in a single row */
+    gap: 0.5rem;         /* small gap between them */
+    overflow-x: auto;    /* allow horizontal scroll if needed */
+    justify-content: space-between;
+  }
+  
+  .post-actions .btn {
+    flex: 1 1 auto;       /* let them shrink or grow */
+    white-space: nowrap;  /* prevent text wrapping */
+    font-size: 0.9rem;    /* slightly smaller on mobile */
+    padding: 0.4rem 0.6rem; /* adjust button padding */
+  }
+  
+  /* If you specifically want them even tighter, reduce padding further */
+  
+  /* ============================
+     4) MESSAGES ON MOBILE
+     ============================ */
+  /* Show the floating message icon on phones (if you use .message-icon) */
+  @media (max-width: 576px) {
+    .message-icon {
+      display: flex !important; /* ensure the icon is visible */
+    }
+  
+    /* If using a message sidebar that slides in: */
+    .message-sidebar {
+      display: block;        /* make sure it's not hidden */
+      position: fixed;
+      top: 56px;             /* just below the navbar */
+      right: -100%;
+      width: 100%;           /* full width on phone */
+      height: calc(100vh - 56px);
+      background-color: var(--card-background);
+      transition: right 0.3s ease-in-out;
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    .message-sidebar.show {
+      right: 0; /* Slide in when active */
+    }
+  }
+
+  /* ---------------------------
+   NAVBAR BASE STYLES
+---------------------------- */
+.navbar {
+  display: flex;            /* Flex container */
+  align-items: center;      /* Vertically center items */
+  justify-content: flex-start; 
+  padding: 0.5rem 1rem;     /* Adjust to your preference */
+  min-height: 56px;         /* Standard navbar height */
+  background-color: var(--card-background) !important;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: var(--primary-color) !important;
+  font-size: 1.5rem;
+  margin-right: 1rem; /* small gap before icons/search */
+}
+
+.search-container {
+  margin-right: auto; /* pushes nav items to the right */
+  position: relative;
+}
+
+.search-container .search-input {
+  width: 200px;          /* adjust for your layout */
+  border-radius: 20px;
+  background-color: var(--background-color);
+  border: none;
+  padding-left: 2rem;
+  font-size: 0.95rem;
+}
+
+.search-container .search-input::placeholder {
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+/* If you want a search icon inside the input, position it absolutely */
+.search-container .search-icon {
+  position: absolute;
+  left: 10px;
+  color: var(--text-secondary);
+}
+
+/* ---------------------------
+   NAVBAR NAV
+---------------------------- */
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* spacing between icons */
+  margin: 0; 
+  padding: 0;
+  list-style: none;
+}
+
+.navbar-nav .nav-item {
+  display: flex;
+}
+
+.navbar-nav .nav-link {
+  color: var(--text-primary);
+  font-size: 1.2rem;  /* icon size */
+  padding: 0.25rem;
+}
+
+/* Profile icon example */
+.profile-icon img {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Remove hamburger toggler if it still appears somewhere */
+.navbar-toggler {
+  display: none !important;
+}
+
+/* Remove any collapse classes that might override your layout */
+.collapse {
+  display: flex !important;
+  flex-basis: auto !important;
+}
+
+/* ---------------------------
+   RESPONSIVE TWEAKS
+---------------------------- */
+/* On very small screens, maybe shrink the search bar or hide it */
+@media (max-width: 576px) {
+  .navbar-brand {
+    font-size: 1.25rem;
+  }
+  .search-container .search-input {
+    width: 120px; 
+    font-size: 0.85rem;
+  }
+}
+
+/* For tablets (if you want slight adjustments) */
+@media (max-width: 992px) and (min-width: 577px) {
+  .search-container .search-input {
+    width: 160px;
+  }
+}
+
+/* =========================================
+   MOBILE-FRIENDLY FIXES (<= 576px)
+   ========================================= */
+   @media (max-width: 576px) {
+    /* 1) Ensure navbar/container can overflow
+       so the dropdown isn't clipped */
+    .navbar,
+    .container-fluid {
+      overflow: visible !important;
+    }
+  
+    /* 2) Position the notification dropdown so it 
+       remains fully visible on small screens */
+    .notification-dropdown {
+      position: fixed; /* Freed from parent bounds */
+      top: 56px;       /* Just below the navbar (adjust as needed) */
+      right: 1rem;     /* Small right margin to avoid edge */
+      width: 80vw;     /* Flexible width on phone screens */
+      max-width: 320px;/* Optional max width if you prefer */
+      z-index: 9999;   /* Above other elements */
+      border-radius: 8px;
+    }
+  
+    /* 3) Hide horizontal scrollbar under stories 
+       while still allowing horizontal swipe */
+    .stories {
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none; /* Firefox */
+    }
+    .stories::-webkit-scrollbar {
+      display: none;  /* Chrome/Safari/Opera */
+    }
+  }
+ @media (max-width: 576px) {
+  .stories > .d-flex.overflow-auto {
+    scrollbar-width: none;      /* Firefox */
+    -ms-overflow-style: none;   /* Internet Explorer 10+ */
+  }
+  .stories > .d-flex.overflow-auto::-webkit-scrollbar {
+    display: none;              /* Chrome, Safari, Opera */
+  }
+}
+
+@media (max-width: 576px) {
+  /* Remove unnecessary buttons */
+  .btn-group .btn:nth-child(2), /* Removes "Attachment" */
+  .btn-group .btn:nth-child(4), /* Removes "Hashtag" */
+  .btn-group .btn:nth-child(5)  /* Removes "Mention" */ {
+    display: none !important;
+  }
+}
+
+@media (max-width: 576px) {
+  /* Ensure card-footer contains Like, Comment, and Share properly */
+  .card-footer {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    padding: 0.3rem !important; /* Adjust space */
+    width: 100% !important;
+  }
+
+  /* Ensure Like, Comment, and Share buttons are visible */
+  .card-footer .btn-group {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: 0.2rem !important;
+  }
+
+  /* Fix individual buttons */
+  .card-footer .btn-group .btn {
+    flex: 1 !important; /* Equal space */
+    min-width: auto !important;
+    font-size: 0.75rem !important; /* Adjust text size */
+    padding: 0.3rem 0.5rem !important; /* Adjust button size */
+    text-align: center !important;
+    white-space: nowrap !important; /* Prevent text wrap */
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  /* Make sure icons inside buttons are properly spaced */
+  .card-footer .btn-group .btn i {
+    margin-right: 0.2rem !important;
+  }
+
+  /* Just in case Comment button is hidden */
+  .card-footer .btn-group .btn:nth-child(2) {
+    display: inline-flex !important;
+  }
+}
+
+@media (max-width: 576px) {
+  /* Hide default left sidebar on mobile */
+  .sidebar {
+    display: none;
+  }
+
+  /* Show only Offcanvas Sidebar */
+  .offcanvas {
+    width: 250px;
+  }
+
+  /* Adjust sidebar text & spacing */
+  .offcanvas-body .nav-link {
+    font-size: 1rem;
+    padding: 0.5rem 0;
+  }
+
+  /* Profile Section Styling */
+  .offcanvas-body .profile-card {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .offcanvas-body .profile-photo {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+@media (max-width: 576px) {
+  /* Move right sidebar below posts */
+  .right-sidebar {
+    display: block !important;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  /* Ensure sidebar content stacks properly */
+  .right-sidebar .card {
+    width: 100%;
+    margin-bottom: 1rem; /* Space between sections */
+  }
+
+  /* Adjust text for mobile readability */
+  .right-sidebar h6 {
+    font-size: 1.1rem;
+  }
+
+  /* Center text if needed */
+  .right-sidebar .text-muted {
+    text-align: center;
+  }
+
+  /* Adjust buttons inside the sidebar */
+  .right-sidebar .btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.5rem;
+  }
+
+  /* Ensure the events section is properly spaced */
+  .right-sidebar .alert {
+    width: 100%;
+    text-align: center;
+    padding: 0.7rem;
+  }
+}
+@media (max-width: 576px) {
+  /* Fix for People You May Know & Recommended Clubs buttons */
+  .right-sidebar .btn-sm {
+    font-size: 0.85rem !important; /* Reduce text size */
+    padding: 0.4rem 0.8rem !important; /* Adjust padding */
+    width: auto !important; /* Auto-size instead of full width */
+    min-width: 70px !important; /* Ensure a minimum size */
+    text-align: center !important;
+  }
+
+  /* Ensure buttons align properly */
+  .right-sidebar .d-flex {
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  /* Reduce space around user info */
+  .right-sidebar .d-flex.align-items-center {
+    gap: 0.5rem !important; /* Reduce spacing */
+  }
+
+  /* Ensure consistent spacing for join button */
+  .right-sidebar .btn-outline-primary {
+    padding: 0.3rem 0.6rem !important;
+    font-size: 0.8rem !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* Main container layout adjustments */
+  .container {
+    display: flex;
+    flex-wrap: nowrap; /* Prevent wrapping */
+  }
+ 
+  /* Main content (center feed) */
+  .main-content {
+    width: 70%; /* Allocate 70% width to the feed */
+    padding: 1rem;
+  }
+ 
+  /* Left Sidebar */
+  .sidebar {
+    width: 25%; /* Set sidebar width */
+    display: block;
+    position: relative; /* Ensure it stays within layout */
+    max-width: 300px;
+    padding: 1rem;
+    background-color: var(--card-background);
+  }
+ 
+  /* Right Sidebar */
+  .right-sidebar {
+    display: block; /* Ensure the right sidebar is visible */
+    position: relative;
+    width: 30%; /* Adjust width for iPad screens */
+    max-width: 300px; /* Set maximum width */
+    margin-left: auto; /* Push it to the right */
+    padding: 1rem; /* Add padding for spacing */
+  }
+ 
+  /* Right sidebar card styling */
+  .right-sidebar .card {
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    background-color: var(--card-background);
+    padding: 1rem;
+  }
+ 
+  .right-sidebar .card-header {
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--text-primary);
+  }
+ 
+  .right-sidebar .btn {
+    display: inline-block;
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.5rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+ 
+  /* Messages Sidebar */
+  .message-sidebar {
+    display: block;
+    position: fixed;
+    top: 70px; /* Position below the navbar */
+    right: 0;
+    width: 30%; /* Adjust sidebar width */
+    max-width: 350px;
+    height: calc(100vh - 70px); /* Fill the viewport height */
+    background-color: var(--card-background);
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+    overflow-y: auto;
+    z-index: 1100; /* Ensure it is above other elements */
+    transform: translateX(100%); /* Hidden by default */
+    transition: transform 0.3s ease-in-out;
+  }
+ 
+  .message-sidebar.show {
+    transform: translateX(0); /* Slide into view when active */
+  }
+ 
+  .message-sidebar .card {
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-background);
+  }
+ 
+  .message-sidebar .card-header {
+    font-size: 1rem;
+    padding: 1rem;
+  }
+ 
+  .message-sidebar .list-group-item {
+    font-size: 0.9rem;
+    padding: 0.75rem 1rem;
+  }
+ 
+  .message-sidebar .list-group-item:hover {
+    background-color: rgba(65, 105, 225, 0.1); /* Subtle hover effect */
+  }
+}
+ 
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* Ensure the right sidebar is displayed */
+  .right-sidebar {
+    display: block !important; /* Override any Bootstrap d-none classes */
+    width: 30%; /* Adjust width for iPad screens */
+    max-width: 300px; /* Set a maximum width */
+    position: relative; /* Keep it in the layout flow */
+    margin-left: auto; /* Push it to the right */
+    padding: 1rem; /* Add padding for better appearance */
+  }
+ 
+  /* Adjust the card styles within the sidebar */
+  .right-sidebar .card {
+    margin-bottom: 1rem; /* Add spacing between cards */
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    background-color: var(--card-background); /* Background color for consistency */
+  }
+ 
+  .right-sidebar .card-header {
+    font-size: 1rem; /* Adjust font size */
+    font-weight: bold; /* Make headings more prominent */
+    color: var(--text-primary); /* Use primary text color */
+  }
+ 
+  .right-sidebar .card-body {
+    padding: 0.75rem; /* Add padding inside the cards */
+  }
+ 
+  /* Adjust buttons in the right sidebar */
+  .right-sidebar .btn {
+    display: inline-block;
+    width: auto; /* Allow buttons to adjust width */
+    padding: 0.5rem 1rem; /* Adjust padding for smaller screens */
+    font-size: 0.9rem; /* Slightly smaller font size */
+  }
+ 
+  /* Adjust images within the sidebar */
+  .right-sidebar img {
+    width: 56px; /* Standardize image size */
+    height: 56px;
+    border-radius: 50%; /* Make them circular */
+    object-fit: cover; /* Ensure images fit properly */
+    margin-right: 0.5rem; /* Add spacing from text */
+  }
+ 
+  /* Alerts for events */
+  .right-sidebar .alert {
+    font-size: 0.9rem; /* Adjust font size for smaller screens */
+    margin-bottom: 0.75rem; /* Add spacing between alerts */
+  }
+}
+
+/* Chatbot Container */
+/* Ensure the container is fixed to bottom-right */
+#chatbot-container {
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  z-index: 9999 !important;
+}
+
+
+/* Chatbot toggle button styling */
+#chatbot-toggle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #007bff;
+  color: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Chatbot box styling */
+#chatbot-box {
+  width: 300px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  position: absolute;
+  bottom: 60px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Hidden state using opacity & visibility */
+.hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: scale(0.9) !important;
+  pointer-events: none !important;
+}
+
+/* When NOT hidden, ensure full visibility */
+#chatbot-box:not(.hidden) {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* Chatbot header styling */
+.chatbot-header {
+  background: #007bff;
+  color: white;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+}
+
+.chatbot-header button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Chatbot body styling */
+.chatbot-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 200px;
+  overflow-y: auto;
+}
+
+.chatbot-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Message styling */
+.bot-message {
+  background: #f1f1f1;
+  padding: 8px 12px;
+  border-radius: 10px;
+  max-width: 80%;
+  align-self: flex-start;
+}
+
+.user-message {
+  background: #007bff;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 10px;
+  max-width: 80%;
+  align-self: flex-end;
+}
+
+/* Chatbot footer styling */
+.chatbot-footer {
+  display: flex;
+  border-top: 1px solid #ddd;
+  padding: 5px;
+}
+
+#chatbot-input {
+  flex: 1;
+  border: none;
+  padding: 8px;
+  outline: none;
+}
+
+#chatbot-send {
+  background: #007bff;
+  border: none;
+  color: white;
+  padding: 8px;
+  cursor: pointer;
+}
+
+/* Quick reply options styling */
+.chatbot-quick-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.quick-option {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Responsive adjustment for mobile devices */
+@media (max-width: 480px) {
+  #chatbot-box {
+    width: 90%;
+    right: 5%;
+  }
+}

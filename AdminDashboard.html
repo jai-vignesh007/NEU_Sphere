@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard - Sphere</title>
+  <!-- Link to the CSS file -->
+  <link rel="stylesheet" href="AdminDashboard.css" />
+</head>
+<body>
+  <!-- Top Navbar -->
+  <nav class="top-navbar">
+    <div class="logo">
+      <span>Sphere Admin</span>
+    </div>
+    <div class="user-profile">
+      <!-- Replace placeholder with actual admin avatar -->
+      <img src="https://via.placeholder.com/40" alt="Admin Avatar" />
+      <div class="user-info">
+        <h4>Admin User</h4>
+        <small>Administrator</small>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Wrapper -->
+  <div class="main-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <ul class="sidebar-menu">
+        <li class="menu-header">Navigation Menu</li>
+        <li><a href="#" class="active">Dashboard</a></li>
+        <li><a href="AdminJobPortal.html">Post a New Job</a></li>
+        <!-- <li><a href="VerifyGig.html">Verify Gig Service</a></li> -->
+        <!-- <li><a href="VerifyMarketplace.html">Verify Marketplace Post</a></li> -->
+        <li><a href="ManageUsers.html">User Controls</a></li>
+        <!-- New Features -->
+        <li><a href="Analytics.html">Analytics &amp; Reporting</a></li>
+        <li><a href="ActivityLogs.html">Activity Logs</a></li>
+        <li><a href="TicketManagement.html">Ticket Management</a></li>
+        <li><a href="AdminEvent.html">Event Management</a></li>
+      </ul>
+    </aside>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-content">
+      <!-- Dashboard Header -->
+      <div class="dashboard-header">
+        <h2>Dashboard Overview</h2>
+      </div>
+
+      <!-- Cards Row (Existing Admin Actions) -->
+      <div class="cards-row">
+        <!-- Card 1 -->
+        <div class="card">
+          <h3>Post a New Job</h3>
+          <p>Create and publish job postings for companies.</p>
+          <a href="AdminJobPortal.html" class="btn">Go to Job Posting</a>
+        </div>
+        <!-- Card 2 -->
+        <!-- <div class="card">
+          <h3>Verify Gig Service</h3>
+          <p>Review and authorize gig services posted by students.</p>
+          <a href="VerifyGig.html" class="btn">Verify Gig</a>
+        </div> -->
+        <!-- Card 3 -->
+        <!-- <div class="card">
+          <h3>Verify Marketplace Post</h3>
+          <p>Review and approve marketplace posts from students.</p>
+          <a href="VerifyMarketplace.html" class="btn">Verify Marketplace</a>
+        </div> -->
+        <!-- Card 4 -->
+        <div class="card">
+          <h3>User Controls</h3>
+          <p>Manage users, roles, privileges, and more.</p>
+          <a href="ManageUsers.html" class="btn">Manage Users</a>
+        </div>
+      </div>
+
+      <!-- Cards Row (Analytics Teasers) -->
+      <div class="cards-row">
+        <!-- Card for Total Users -->
+        <div class="card stats-card">
+          <h4>Total Users</h4>
+          <p id="totalUsers">Loading...</p>
+        </div>
+        <!-- Card for Jobs Posted -->
+        <div class="card stats-card">
+          <h4>Jobs Posted</h4>
+          <p id="totalJobs">Loading...</p>
+        </div>
+        <!-- Card for Marketplace Listings -->
+        <div class="card stats-card">
+          <h4>Marketplace Listings</h4>
+          <p id="totalMarketplace">Loading...</p>
+        </div>
+      </div>
+
+      <!-- Additional Analytics Row -->
+      <div class="cards-row">
+        <!-- Card for Events -->
+        <div class="card stats-card">
+          <h4>Total Events</h4>
+          <p id="totalEvents">Loading...</p>
+        </div>
+        <!-- Card for Clubs and Hubs -->
+        <div class="card stats-card">
+          <h4>Clubs &amp; Hubs</h4>
+          <p id="totalClubsAndHubs">Loading...</p>
+        </div>
+        <!-- Card for Gigs -->
+        <div class="card stats-card">
+          <h4>Gigs</h4>
+          <p id="totalGigs">Loading...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Content -->
+    <div class="card">
+      <h3>Manage Users</h3>
+      <p>View or remove users from the database.</p>
+      <a href="ManageUsers.html" class="btn">Go to Manage Users</a>
+    </div>
+  </div>
+
+  <!-- Dynamic Analytics Script -->
+  <script>
+    const API_BASE_URL = 'http://localhost:5001/api';
+
+    async function fetchDashboardCounts() {
+      try {
+        const response = await fetch(`${API_BASE_URL}/analytics/dashboardCounts`);
+        const data = await response.json();
+
+        document.getElementById('totalUsers').innerText = data.totalUsers !== undefined ? data.totalUsers : 0;
+        document.getElementById('totalJobs').innerText = data.totalJobs !== undefined ? data.totalJobs : 0;
+        document.getElementById('totalMarketplace').innerText = data.totalMarketplace !== undefined ? data.totalMarketplace : 0;
+        document.getElementById('totalEvents').innerText = data.totalEvents !== undefined ? data.totalEvents : 0;
+        document.getElementById('totalClubsAndHubs').innerText = data.totalClubsAndHubs !== undefined ? data.totalClubsAndHubs : 0;
+        document.getElementById('totalGigs').innerText = data.totalGigs !== undefined ? data.totalGigs : 0;
+      } catch (error) {
+        console.error('Error fetching dashboard counts:', error);
+      }
+    }
+
+    // Initial fetch when page loads
+    fetchDashboardCounts();
+    // Poll every 5 seconds for updates
+    setInterval(fetchDashboardCounts, 5000);
+  </script>
+</body>
+</html>

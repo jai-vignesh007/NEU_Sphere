@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin - Create a Job Post</title>
+  <link rel="stylesheet" href="./AdminJobPortal.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Sphere | Admin Panel</div>
+    <ul class="nav-links">
+      <li><a href="AdminDashboard.html">Dashboard</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>Create a Job Post</h1>
+
+    <form id="job-form" enctype="multipart/form-data">
+      <!-- Job Title (Required) -->
+      <label for="title">Job title</label>
+      <input type="text" id="title" name="title" placeholder="Type here brief job title" required />
+
+      <!-- Company (Required by the server) -->
+      <label for="company">Company</label>
+      <input type="text" id="company" name="company" placeholder="Company Name" required />
+
+      <!-- Location (Required by the server) -->
+      <label for="location">Location</label>
+      <input type="text" id="location" name="location" placeholder="e.g. New York, Remote" required />
+
+      <!-- Salary (Optional) -->
+      <label for="salary">Salary (Optional)</label>
+      <input type="text" id="salary" name="salary" placeholder="Salary range or details" />
+
+      <!-- Additional Fields (Optional for your usage) -->
+      <label for="jobCategory">Choose a job category</label>
+      <input type="text" id="jobCategory" name="jobCategory" placeholder="Front-end Developer, Data Analyst, etc." />
+
+      <label for="technologyStack">Add a technology stack</label>
+      <input type="text" id="technologyStack" name="technologyStack" placeholder="e.g. Javascript, React, Node.js" />
+
+      <!-- Description (Required by the server) -->
+      <label for="description">Job description</label>
+      <textarea id="description" name="description" placeholder="Main requirements and responsibilities" rows="5" required></textarea>
+
+      <label for="projectDescription">Project description (Optional)</label>
+      <textarea id="projectDescription" name="projectDescription" placeholder="Additional context about the project" rows="5"></textarea>
+
+      <label>Select the years of candidate experience (Optional)</label>
+      <div class="experience-group">
+        <input type="radio" id="exp1" name="experience" value=">1 year" checked />
+        <label for="exp1"> &gt;1 year </label>
+
+        <input type="radio" id="exp2" name="experience" value="3-5 years" />
+        <label for="exp2"> 3-5 years </label>
+
+        <input type="radio" id="exp3" name="experience" value="5+ years" />
+        <label for="exp3"> 5+ years </label>
+      </div>
+
+      <label>Choose the type of employment (Optional)</label>
+      <div class="employment-type">
+        <input type="radio" id="partTime" name="employmentType" value="Part-time" />
+        <label for="partTime">Part-time</label>
+
+        <input type="radio" id="fullTime" name="employmentType" value="Full-time" checked />
+        <label for="fullTime">Full-time</label>
+      </div>
+
+      <!-- Company Logo Upload -->
+      <label for="companyLogo">Attach Company Logo</label>
+      <input type="file" id="companyLogo" name="companyLogo" accept="image/*" />
+      <div id="logoPreviewContainer">
+        <img id="logoPreview" src="#" alt="Logo Preview" style="display: none;" />
+      </div>
+
+      <!-- Posted By (Required by the server) -->
+      <label for="postedBy">Posted By (Admin Name)</label>
+      <input type="text" id="postedBy" name="postedBy" placeholder="Admin name" required />
+
+      <!-- Submit Button -->
+      <button type="submit" class="submit-btn">Post Job</button>
+    </form>
+  </div>
+
+  <!-- Link to the JS file -->
+  <script src="./AdminJobPortal.js"></script>
+</body>
+</html>

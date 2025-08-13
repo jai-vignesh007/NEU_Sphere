@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sphere - Product Detail</title>
+  <link rel="stylesheet" href="product.css" />
+</head>
+<body>
+  <a href="marketplace.html" class="back-link">&#8592; Back to Marketplace</a>
+
+  <div class="detail-container">
+    <div class="detail-card">
+      <div class="media-section">
+        <div id="media-display"></div>
+        <div class="carousel-btns">
+          <button id="prev">&#8592;</button>
+          <button id="next">&#8594;</button>
+        </div>
+      </div>
+      <div class="info-section" id="info-section">
+        <!-- Product details inserted dynamically -->
+      </div>
+    </div>
+  </div>
+  
+
+  <!-- ✅ Script moved after the DOM is rendered -->
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get("id");
+    const mediaDisplay = document.getElementById("media-display");
+    const infoSection = document.getElementById("info-section");
+
+    let currentIndex = 0;
+    let mediaElements = [];
+
+    async function fetchProduct() {
+      try {
+        const res = await fetch(`http://localhost:5001/api/marketplaces/${productId}`);
+        const product = await res.json();
+
+
+        if (!product) {
+          infoSection.innerHTML = "<p>Product not found.</p>";
+          return;
+        }
+
+        // Fill details
+        infoSection.innerHTML = `
+  <h2>${product.title}</h2>
+  <p><strong>Seller:</strong> ${product.sellerName}</p>
+  <p><strong>Category:</strong> ${product.category}</p>
+  <p><strong>Description:</strong> ${product.description}</p>
+  <p><strong>Posted by:</strong> ${product.postedBy}</p>
+  <hr/>
+  <h3>Contact Information</h3>
+  <p><strong>Phone:</strong> ${product.phoneNumber || 'N/A'}</p>
+  <p><strong>Email:</strong> ${product.email || 'N/A'}</p>
+  <p><strong>Address:</strong><br/>
+     ${product.streetAddress || ''},<br/>
+     ${product.city || ''}, ${product.state || ''} - ${product.pincode || ''}</p>
+`;
+
+
+        // Fill media
+        if (product.mediaUrls && product.mediaUrls.length > 0) {
+          mediaElements = product.mediaUrls.map(url => {
+            const ext = url.split(".").pop().toLowerCase();
+            if (["mp4", "mov", "webm"].includes(ext)) {
+              const video = document.createElement("video");
+              video.src = `http://localhost:5001${url}`;
+              video.controls = true;
+              return video;
+            } else {
+              const img = document.createElement("img");
+              img.src = `http://localhost:5001${url}`;
+              return img;
+            }
+          });
+
+          showMedia(currentIndex);
+        } else {
+          mediaDisplay.innerHTML = "<p>No media available.</p>";
+        }
+      } catch (error) {
+        console.error("Error fetching product:", error);
+        infoSection.innerHTML = "<p>Failed to load product details.</p>";
+      }
+    }
+
+    function showMedia(index) {
+      mediaDisplay.innerHTML = "";
+      mediaDisplay.appendChild(mediaElements[index]);
+    }
+
+    document.getElementById("prev").addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + mediaElements.length) % mediaElements.length;
+      showMedia(currentIndex);
+    });
+
+    document.getElementById("next").addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % mediaElements.length;
+      showMedia(currentIndex);
+    });
+
+    fetchProduct();
+  </script>
+</body>
+</html>

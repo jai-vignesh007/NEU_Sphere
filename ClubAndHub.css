@@ -1,0 +1,460 @@
+/* ==========================
+   Global Styles
+   ========================== */
+   :root {
+    /* Using your original blue as the primary accent color */
+    --primary-color: #4169E1;
+    --secondary-color: #888888;
+    --background-color: #ffffff;
+    --card-background: #f5f5f7;
+    --border-color: #d2d2d7;
+    --text-primary: #1d1d1f;
+    --text-secondary: #515154;
+
+    /* Typography scaling */
+    --title-font-size: 2rem;
+    --subheading-font-size: 1.25rem;
+    --base-font-size: 1rem;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Lato', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: var(--base-font-size);
+}
+
+/* ==========================
+   Header / Navbar
+   ========================== */
+/* ========== Navbar (shared with Events) ========== */
+.navbar {
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-background);
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .navbar .logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--primary-color);
+  }
+  
+  /* Reuse the same button style */
+  .post-gig-btn {
+    background: var(--primary-color);
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+  }
+  
+  .post-gig-btn:hover {
+    background: #374ABE;
+  }
+  
+header.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background-color: var(--background-color);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+header.site-header .logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.125rem; /* Slightly larger than base font */
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+header.site-header .logo h1 {
+    margin: 0;
+}
+
+header.site-header .logo img {
+    margin-right: 1rem;
+    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+}
+
+header.site-header .member-login {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    font-size: 0.875rem;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+
+header.site-header .member-login:hover {
+    background-color: #3353b8; /* Slightly darker shade of the primary color */
+}
+
+/* ==========================
+   Filter Section
+   ========================== */
+   .filter-section {
+    display: flex;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #fafafa;
+    border-bottom: 1px solid var(--border-color);
+
+    /* Add or adjust margin-top to move it down */
+    margin-top: 20px; /* Increase as needed */
+}
+
+
+.filter-section label {
+    margin-right: 10px;
+    font-size: 0.875rem;
+    color: var(--secondary-color);
+}
+
+.filter-section select {
+    padding: 6px 10px;
+    font-size: 0.875rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+/* ==========================
+   Clubs / Hubs Section
+   ========================== */
+section.involved {
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+section.involved h2 {
+    font-size: var(--title-font-size);
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.club-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* ==========================
+   Card Styles
+   ========================== */
+.club-grid .card {
+    width: 260px;
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    text-align: left; /* Let text align to the left inside the card */
+}
+
+/* Subtle hover effect */
+.club-grid .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* Square-shaped image container */
+.club-grid .card .card-img {
+    width: 100%;
+    height: 260px;             /* Keep height equal to card width for a square */
+    overflow: hidden;
+    background-color: #ccc;    /* Fallback background color in case no image */
+    position: relative;
+}
+
+.club-grid .card .card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Card Text */
+.club-grid .card .card-content {
+    padding: 16px;
+}
+
+.club-grid .card .card-content h3 {
+    margin: 0 0 8px 0;
+    font-size: var(--subheading-font-size);
+    color: var(--primary-color);
+}
+
+.club-grid .card .card-content p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+.card-content {
+    padding: 16px;
+  }
+  
+  .card-buttons {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    align-items: center;
+  }
+  
+
+/* ==========================
+   Footer
+   ========================== */
+footer.site-footer {
+    background-color: var(--background-color);
+    border-top: 1px solid var(--border-color);
+    padding: 15px 40px;
+    text-align: center;
+}
+
+footer.site-footer p {
+    margin: 0.5rem 0;
+    font-size: 0.875rem;
+    color: var(--secondary-color);
+}
+
+footer.site-footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+footer.site-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================
+   Responsive Adjustments
+   ========================== */
+@media (max-width: 768px) {
+    header.site-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .filter-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    section.involved {
+        padding: 20px;
+    }
+
+    .club-grid {
+        gap: 16px;
+    }
+
+    .club-grid .card {
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto;
+    }
+
+    .club-grid .card .card-img {
+        height: auto;
+        aspect-ratio: 1 / 1; /* Ensures the image container remains square on small screens */
+    }
+}
+
+/* ==========================
+   Dark Mode
+   ========================== */
+body.dark-mode {
+    --primary-color: #90caf9; /* A lighter shade of blue for dark mode */
+    --secondary-color: #bdbdbd;
+    --background-color: #121212;
+    --card-background: #1e1e1e;
+    --border-color: #333333;
+    --text-primary: #e0e0e0;
+    --text-secondary: #bdbdbd;
+}
+
+body.dark-mode header.site-header,
+body.dark-mode .filter-section,
+body.dark-mode footer.site-footer {
+    background-color: var(--background-color);
+    border-color: var(--border-color);
+}
+
+body.dark-mode .club-grid .card {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+body.dark-mode .club-grid .card:hover {
+    box-shadow: 0 8px 16px rgba(255, 255, 255, 0.08);
+}
+
+/* Adjust button styles in dark mode */
+body.dark-mode header.site-header .member-login {
+    background-color: var(--card-background);
+    color: var(--text-primary);
+}
+
+body.dark-mode header.site-header .member-login:hover {
+    background-color: #2a2a2a;
+}
+/* Basic styles for the overlay popup */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.65); /* Darker, more modern overlay background */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay-content {
+    background: var(--background-color); /* Matches your page background */
+    color: var(--text-primary);
+    padding: 2rem;
+    border-radius: 8px; /* Increased border-radius for a modern look */
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Animation for a subtle fade-in effect */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close-overlay {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.close-overlay:hover {
+    color: var(--primary-color);
+}
+/* Additional styling for overlay form inputs and textareas */
+.overlay-content form input,
+.overlay-content form textarea {
+    width: 100%;
+    padding: 14px;            /* More padding for spacious feel */
+    margin-bottom: 20px;      /* Increased margin for better separation */
+    font-size: 1rem;          /* Comfortable font size */
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-sizing: border-box;   /* Ensure padding doesn't increase overall element width */
+}
+
+/* Optional: Style the submit button inside the overlay */
+.overlay-content form button[type="submit"] {
+    padding: 12px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--primary-color);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.overlay-content form button[type="submit"]:hover {
+    background-color: #3353b8;
+}
+/* Common styles for both buttons */
+.join-club-button,
+.contact-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--primary-color);
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  font-size: 0.875rem;
+  text-decoration: none;
+  margin-right: 8px; /* Optional for spacing; remove from one if not needed */
+}
+
+/* Specific styles for the Join button (filled style) */
+.join-club-button {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+.join-club-button:hover {
+  background-color: #3353b8;
+  border-color: #3353b8;
+}
+
+/* Specific styles for the Contact button (outline style) */
+.contact-button {
+  background-color: transparent;
+  color: var(--primary-color);
+}
+
+.contact-button:hover {
+  background-color: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color); /* maintains the same border color on hover */
+}
+
+  

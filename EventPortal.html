@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Event Portal</title>
+  <link rel="stylesheet" href="EventPortal.css" />
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Sphere | Events</div>
+    <button id="goHomeButton" class="post-gig-btn">Home</button>
+  </nav>
+  
+  <main class="container">
+    <div id="eventList" class="row"></div>
+  </main>
+
+  <!-- Event Details Modal -->
+  <div class="modal fade" id="eventDetailsModal" tabindex="-1" role="dialog" aria-labelledby="eventDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+         <div class="modal-header">
+           <h5 class="modal-title" id="eventDetailsModalLabel">Event Details</h5>
+           <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+             <span aria-hidden="true">&times;</span>
+           </button>
+         </div>
+         <div class="modal-body" id="eventDetailsBody">
+           <!-- Full event details will be injected here -->
+         </div>
+         <div class="modal-footer">
+           <button type="button" class="btn btn-primary" id="openRegistrationBtn">Register</button>
+           <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+         </div>
+      </div>
+    </div>
+  </div>
+
+ <!-- Registration Modal -->
+<div class="modal fade" id="registrationModal" tabindex="-1" role="dialog" aria-labelledby="registrationModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+       <div class="modal-header">
+         <h5 class="modal-title" id="registrationModalLabel">Register for Event</h5>
+         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+           <span aria-hidden="true">&times;</span>
+         </button>
+       </div>
+       <div class="modal-body">
+         <form id="registrationForm" enctype="multipart/form-data">
+           <!-- Hidden field to store event ID -->
+           <input type="hidden" id="regEventId" name="eventId">
+           <div class="form-group">
+             <label for="studentName">Full Name</label>
+             <input type="text" id="studentName" name="studentName" class="form-control" required>
+           </div>
+           <div class="form-group">
+             <label for="studentId">Student ID</label>
+             <input type="text" id="studentId" name="studentId" class="form-control" required>
+           </div>
+           <div class="form-group">
+             <label for="studentEmail">Email</label>
+             <!-- Changed name from studentEmail to email -->
+             <input type="email" id="studentEmail" name="email" class="form-control" required>
+           </div>
+           <div class="form-group">
+             <label for="studentPhone">Phone</label>
+             <!-- Changed name from studentPhone to phone -->
+             <input type="text" id="studentPhone" name="phone" class="form-control">
+           </div>
+           <div class="form-group">
+             <label for="studentComments">Comments</label>
+             <textarea id="studentComments" name="comments" class="form-control" rows="3"></textarea>
+           </div>
+           <button type="submit" class="btn btn-primary">Submit Registration</button>
+         </form>
+         <div id="registrationMessage"></div>
+       </div>
+    </div>
+  </div>
+</div>
+
+
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+  <script src="EventPortal.js"></script>
+</body>
+</html>

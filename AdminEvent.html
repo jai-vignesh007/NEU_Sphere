@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin - Manage Event</title>
+  <link rel="stylesheet" href="AdminEvent.css" />
+  <!-- Bootstrap CSS (optional) -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Sphere | Admin Panel</div>
+    <ul class="nav-links">
+      <li><a href="AdminDashboard.html">Dashboard</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>Manage Event</h1>
+
+    <!-- Event Form for Create / Update -->
+    <div class="card form-card">
+      <div class="card-header">
+        <h4 id="formTitle">Create New Event</h4>
+      </div>
+      <div class="card-body">
+        <form id="event-form" enctype="multipart/form-data">
+          <!-- Hidden field for event ID (for editing) -->
+          <input type="hidden" id="eventId" name="eventId" />
+          
+          <!-- Basic Event Details -->
+          <label for="eventName">Event Name</label>
+          <input type="text" id="eventName" name="eventName" placeholder="Enter event title" required />
+
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" required />
+
+          <label for="time">Time</label>
+          <input type="time" id="time" name="time" required />
+
+          <label for="duration">Duration</label>
+          <input type="text" id="duration" name="duration" placeholder="e.g., 3 hours" />
+
+          <label for="venue">Venue</label>
+          <input type="text" id="venue" name="venue" placeholder="Location" required />
+
+          <label for="entryFee">Entry Fee</label>
+          <input type="text" id="entryFee" name="entryFee" placeholder="Free or amount" />
+
+          <label for="description">Event Description</label>
+          <textarea id="description" name="description" placeholder="Describe the event" rows="5" required></textarea>
+
+          <!-- Poster Upload with Preview -->
+          <label for="poster">Event Poster</label>
+          <input type="file" id="poster" name="poster" accept="image/*" />
+          <div class="poster-container">
+            <img id="posterPreview" src="#" alt="Poster Preview">
+            <div id="posterPlaceholder">No Poster Selected</div>
+          </div>
+
+          <!-- Additional Details -->
+          <label for="category">Event Category</label>
+          <select id="category" name="category">
+            <option value="">Select Category</option>
+            <option value="Academic">Academic</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Sports">Sports</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Seminar">Seminar</option>
+          </select>
+
+          <label for="maxParticipants">Maximum Participants</label>
+          <input type="number" id="maxParticipants" name="maxParticipants" />
+
+          <label for="registrationDeadline">Registration Deadline</label>
+          <input type="datetime-local" id="registrationDeadline" name="registrationDeadline" />
+
+          <h3>Organizer Details</h3>
+          <label for="organizerName">Organizer Name</label>
+          <input type="text" id="organizerName" name="organizerName" />
+
+          <label for="organizerEmail">Organizer Email</label>
+          <input type="email" id="organizerEmail" name="organizerEmail" />
+
+          <label for="organizerPhone">Organizer Phone</label>
+          <input type="text" id="organizerPhone" name="organizerPhone" />
+
+          <label for="tags">Tags (comma separated)</label>
+          <input type="text" id="tags" name="tags" placeholder="e.g., tech, symposium" />
+
+          <label for="status">Event Status</label>
+          <select id="status" name="status">
+            <option value="Active">Active</option>
+            <option value="Pending">Pending</option>
+            <option value="Archived">Archived</option>
+          </select>
+
+          <button type="submit" class="submit-btn" id="submitBtn">Post Event</button>
+          <button type="button" class="cancel-btn" id="cancelBtn" style="display: none;">Cancel Edit</button>
+        </form>
+        <div id="formMessage"></div>
+      </div>
+    </div>
+
+    <!-- Event List -->
+    <h2>Existing Event</h2>
+    <div id="eventList" class="row"></div>
+  </div>
+
+  
+
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <!-- Custom JS -->
+  <script src="AdminEvent.js"></script>
+</body>
+</html>
